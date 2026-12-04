@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive atlas of enteric methane emissions and mitigation potential from livestock worldwide, developed at LAPIG/UFG.">
+<meta name="theme-color" content="#102e2a">
+<title>Global Livestock Methane Atlas</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Global Livestock Methane Atlas">
+<meta property="og:title" content="Global Livestock Methane Atlas">
+<meta property="og:description" content="Interactive atlas of enteric methane emissions and mitigation potential from livestock worldwide, developed at LAPIG/UFG.">
+<meta property="og:url" content="https://lapig-ufg.github.io/global-livestock-methane-atlas/">
+<meta property="og:image" content="https://lapig-ufg.github.io/global-livestock-methane-atlas/social-card.png">
+<meta property="og:image:secure_url" content="https://lapig-ufg.github.io/global-livestock-methane-atlas/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="World map showing livestock methane emissions, with the title Global Livestock Methane Atlas">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Global Livestock Methane Atlas">
+<meta name="twitter:description" content="Interactive atlas of enteric methane emissions and mitigation potential from livestock worldwide, developed at LAPIG/UFG.">
+<meta name="twitter:image" content="https://lapig-ufg.github.io/global-livestock-methane-atlas/social-card.png">
+<link rel="stylesheet" href="style.css?v=global-admin-v10">
+<script defer src="static-data.js"></script>
+<script defer src="mitigation.js?v=global9"></script>
+<script defer src="app.js?v=global-admin-v11"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="mark" aria-hidden="true">CH<sub>4</sub></span><div><h1>Global Livestock Methane Atlas</h1><p>Enteric emissions · 2000–2022</p></div></div>
+  <div class="masthead-actions"><button id="about" type="button" aria-haspopup="dialog">About the data</button><span class="coverage" id="coverage" role="status">Loading dataset</span></div>
+</header>
+<nav class="site-tabs" aria-label="Atlas sections">
+  <a id="atlasNav" href="./" aria-current="page">Emissions</a><a id="macNav" href="?view=mitigacao">Methane mitigation</a>
+</nav>
+<section class="controls" aria-label="Dashboard filters">
+  <label class="year-group" id="yearControl"><span>Year <output id="yearLabel">2022</output></span><input id="year" type="range" min="2000" max="2022" value="2022"><span class="range"><span>2000</span><span>2022</span></span></label>
+  <label><span id="countryLabel">Country</span><select id="country"><option value="">World</option></select></label>
+  <label id="stateControl"><span>State or equivalent</span>
+    <select id="adminState" disabled><option value="">Select a country first</option></select>
+  </label>
+  <label id="municipalityControl"><span>Municipality or equivalent</span>
+    <select id="adminMunicipality" disabled><option value="">Select a country first</option></select>
+  </label>
+  <fieldset id="animalControl"><legend>Livestock categories</legend><div id="animals" class="animals"></div></fieldset>
+  <div id="macPage" hidden>
+    <label>Livestock category<select id="macAnimal"></select></label>
+    <label>Mitigation measure<select id="macMeasure" disabled><option value="">All measures</option></select></label>
+    <label>Map layer<select id="macLayer"><option value="annualCost">Annual mitigation cost · 2030</option><option value="unitCost">Mitigation cost per tonne · 2030</option><option value="pixelCost">Estimated annual cost by pixel</option><option value="abatement">Mitigation potential · 2030</option><option value="emissions">Emissions · 2022</option></select></label>
+  </div>
+  <div id="adminFeedback">
+    <p id="adminStatus" role="status"></p>
+    <div id="adminCredit"></div>
+  </div>
+</section>
+<main>
+  <aside class="panel" aria-label="Emissions details">
+    <nav id="emissionTabs" class="tabs" aria-label="Summary view"><button id="regionTab" aria-pressed="true">Regional summary</button><button id="pixelTab" aria-pressed="false">Pixel details</button></nav>
+    <div id="detail" class="detail" aria-live="polite"></div>
+    <footer class="about-logos panel-logos">
+      <img class="lapig-logo" src="lapig-logo.webp" width="108" height="48" alt="LAPIG">
+      <img class="ufg-logo" src="ufg-logo.webp" width="93" height="48" alt="Universidade Federal de Goiás (UFG)">
+    </footer>
+  </aside>
+  <section class="map" id="map" aria-label="Interactive world map">
+    <canvas id="canvas" tabindex="0" aria-label="Emissions map. Use arrow keys to pan and plus or minus to zoom. Click to inspect."></canvas>
+    <div class="map-heading"><h2 id="mapTitle">Enteric CH₄ emissions · 2022</h2><p id="mapUnit">kg CH₄ km⁻² yr⁻¹</p><p id="mapStatus" role="status"></p></div>
+    <div class="map-actions">
+      <div id="mapModes" class="map-modes" aria-label="Map click action"><button id="inspect" aria-pressed="true">Inspect pixel</button><button id="select" aria-pressed="false">Select area</button></div>
+      <label class="opacity-control"><span>CH₄ opacity <output id="opacityValue" for="opacity">70%</output></span><input id="opacity" type="range" min="0" max="100" value="70" aria-label="Methane layer opacity"></label>
+      <div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="reset" aria-label="Fit world" title="Fit world">⌂</button></div>
+    </div>
+    <div class="legend" id="emissionLegend">
+      <h3>Emission density</h3><p>kg CH₄ km⁻² yr⁻¹ · log scale</p>
+      <div class="gradient"></div><div class="ticks"><span>0</span><span>10</span><span>100</span><span>1k</span><span>10k</span><span>≥100k</span></div>
+      <div class="no-data"><i></i>No values for the selected categories</div>
+      <p>Map colors sum available values per cell.</p>
+    </div>
+    <div class="legend" id="abatementLegend" hidden><h3>Methane avoided per year</h3><p>kt CH₄/year · GAINS MTFR 2030</p></div>
+    <div class="legend" id="annualCostLegend" hidden><h3>Annual mitigation cost</h3><p>Million 2024 USD/year</p></div>
+    <div class="legend" id="unitCostLegend" hidden><h3>Cost per tonne avoided</h3><p>2024 USD/t CH₄</p></div>
+    <div class="legend" id="pixelCostLegend" hidden><h3>Estimated annual pixel cost</h3><p>2024 USD per year · sampled source cell</p></div>
+    <div class="attribution" id="credit"></div>
+  </section>
+</main>
+<dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
+  <div class="about-content">
+    <header>
+      <div class="about-logos">
+        <img class="lapig-logo" src="lapig-logo.webp" width="132" height="58" alt="LAPIG">
+        <img class="ufg-logo" src="ufg-logo.webp" width="113" height="58" alt="Universidade Federal de Goiás (UFG)">
+      </div>
+      <h2 id="aboutTitle">Global Livestock Methane Atlas</h2>
+      <p class="about-status">Preview version</p>
+    </header>
+    <p>This atlas was developed within LAPIG at the Federal University of Goiás (UFG). This is a preview, and some features and estimates may change before the official release. If you encounter any problems, please contact Dr. Humberto Fonseca at <a href="mailto:humbertopfonseca@gmail.com">humbertopfonseca@gmail.com</a>.</p>
+    <section id="emissionsMethod">
+    <h3>How we estimate methane emissions</h3>
+    <p>Cattle, goats, sheep and buffaloes release methane as they digest their food. For each year from 2000 to 2022, we estimate how many animals of each species live in each 1 km × 1 km grid cell. We multiply those numbers by an estimate of how much methane one animal releases in a year. When enough detailed information is available, such as what animals eat and how much they consume, we use the IPCC Tier 2 method to estimate that rate. In other cases, we use the standard IPCC rates (Tier 1). The atlas adds the grid cell estimates to report totals by country and by subnational unit where boundaries are supplied.</p>
+    <p>The animal counts are based on <strong>Global Pasture Watch (GPW) annual livestock headcounts</strong> from Parente et al. (2026), adjusted to match national totals from FAOSTAT. Within each country, the dataset uses census information and a statistical model to estimate where animals are likely to be. The map shows estimated emissions and does not identify individual farms or herds. It covers methane from digestion only.</p>
+    <p class="about-source"><strong>Data source</strong><br><a href="https://doi.org/10.7717/peerj.21494" target="_blank" rel="noopener noreferrer">Global distribution of livestock, horses, goats, sheep and buffaloes at 1 km resolution for 2000–2022 based on subnational census data and spatiotemporal machine learning</a></p>
+    </section>
+    <section id="mitigationMethod" hidden>
+      <h3>How to interpret the mitigation estimates</h3>
+      <p>The table shows the potential to reduce livestock methane emissions in 2030, as estimated by the IIASA–GAINS model under the maximum technically feasible reduction scenario (MTFR). The baseline is <strong>Current Legislation Emissions (CLE)</strong>. It projects 2030 emissions with the methane controls required by legislation as of December 2024. Avoided methane is the difference between the CLE and MTFR projections for 2030. Costs are expressed in 2024 US dollars.</p>
+      <p>The annual cost map uses the published national estimate where available. For other countries, the modelled regional cost and methane avoided are allocated using each country’s share of the block’s available 2022 emissions. The cost per tonne remains the GAINS national or regional rate. The annual pixel estimate allocates the country or block’s 2030 net cost in proportion to each source cell’s share of available 2022 emissions. The same allocation estimates methane avoided. GAINS publishes one estimate for sheep and goats. We add the species’ 2022 emissions, apply the joint estimate once, and show each species’ share of the allocated cost. A country must have 2022 emissions data for both species to contribute to a joint regional allocation. The web grid samples source cells, each typically 1 km². This spatial allocation does not model local feasibility. For measures that include manure, the enteric emissions grid is used as a proxy for the spatial distribution of the combined costs. Some measures cover both enteric and manure methane. The emissions map shows the Atlas estimates for 2022.</p>
+      <p class="about-source"><strong>Data source</strong><br><a href="https://doi.org/10.5281/zenodo.21372813" target="_blank" rel="noopener noreferrer">Höglund-Isaksson et al. (2026) · IIASA–GAINS methane emissions, mitigation potential and costs · v4.1c (Zenodo)</a> · CC BY-NC-SA</p>
+    </section>
+    <form method="dialog">
+      <button type="submit" autofocus>Explore the dashboard</button>
+    </form>
+  </div>
+</dialog>
+</body>
+</html>

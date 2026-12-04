@@ -1,0 +1,6 @@
+# Raster and image payloads are served as-is.
+*.bin.gz binary
+*.json.gz binary
+*.webp binary
+*.png binary
+*.ico binary

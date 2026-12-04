@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Global Livestock Methane Atlas">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#254e43" stroke="#41695b" stroke-width="2"/>
+  <text x="13" y="41" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="800" fill="#d1ebc4" textLength="29" lengthAdjust="spacingAndGlyphs">CH</text>
+  <text x="43" y="46" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800" fill="#d1ebc4" textLength="8" lengthAdjust="spacingAndGlyphs">4</text>
+</svg>
