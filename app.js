@@ -565,7 +565,7 @@ function drawDetails() {
   const label = pixel ? "Estimated animals per pixel" : "Estimated animals in the selected area";
   detail.append(el("h3","Annual livestock headcount · 2000–2022"),el("p",label,"subtle"));
   if (!Object.keys(state.data.headcountSummary || {}).length) {
-    detail.append(el("p","Livestock headcounts have not been prepared.","subtle"));
+    detail.append(el("p","Livestock headcounts have not been prepared. Run prepare_headcounts.py, or start the Atlas with abrir_atlas.py and --heads-root.","subtle"));
     return;
   }
   if (pixel && coords.values?.headcountError) {
@@ -807,6 +807,7 @@ async function init() {
       chooseMode("select");
       await mac.setup();
     }
+    if (comparing) await compare.setup();
     listeners();
     new ResizeObserver(resizeMap).observe($("map"));
     resizeMap();

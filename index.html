@@ -27,10 +27,11 @@
 <meta name="twitter:title" content="Global Livestock Methane Atlas">
 <meta name="twitter:description" content="Interactive atlas of enteric methane emissions and mitigation potential from livestock worldwide, developed at LAPIG/UFG.">
 <meta name="twitter:image" content="https://lapig-ufg.github.io/global-livestock-methane-atlas/social-card.png">
-<link rel="stylesheet" href="style.css?v=global-admin-v10">
+<link rel="stylesheet" href="style.css?v=global-admin-v12">
 <script defer src="static-data.js"></script>
 <script defer src="mitigation.js?v=global9"></script>
-<script defer src="app.js?v=global-admin-v11"></script>
+<script defer src="compare.js?v=compare1"></script>
+<script defer src="app.js?v=global-admin-v12"></script>
 </head>
 <body>
 <header class="masthead">
@@ -38,7 +39,7 @@
   <div class="masthead-actions"><button id="about" type="button" aria-haspopup="dialog">About the data</button><span class="coverage" id="coverage" role="status">Loading dataset</span></div>
 </header>
 <nav class="site-tabs" aria-label="Atlas sections">
-  <a id="atlasNav" href="./" aria-current="page">Emissions</a><a id="macNav" href="?view=mitigacao">Methane mitigation</a>
+  <a id="atlasNav" href="./" aria-current="page">Emissions</a><a id="macNav" href="?view=mitigacao">Methane mitigation</a><a id="compareNav" href="?view=comparar">Compare</a>
 </nav>
 <section class="controls" aria-label="Dashboard filters">
   <label class="year-group" id="yearControl"><span>Year <output id="yearLabel">2022</output></span><input id="year" type="range" min="2000" max="2022" value="2022"><span class="range"><span>2000</span><span>2022</span></span></label>
@@ -67,6 +68,9 @@
     <footer class="about-logos panel-logos">
       <img class="lapig-logo" src="lapig-logo.webp" width="108" height="48" alt="LAPIG">
       <img class="ufg-logo" src="ufg-logo.webp" width="93" height="48" alt="Universidade Federal de Goiás (UFG)">
+      <span class="logo-break" aria-hidden="true"></span>
+      <img class="partner-logo" src="wri-logo.webp" width="111" height="38" alt="World Resources Institute (WRI)">
+      <img class="partner-logo" src="opengeohub-logo.webp" width="157" height="38" alt="OpenGeoHub">
     </footer>
   </aside>
   <section class="map" id="map" aria-label="Interactive world map">
@@ -90,12 +94,33 @@
     <div class="attribution" id="credit"></div>
   </section>
 </main>
+<section id="comparePage" class="compare" hidden aria-label="Compare areas">
+  <div class="compare-bar">
+    <fieldset class="compare-modes"><legend>What to compare</legend>
+      <div id="compareModes" role="group" aria-label="Comparison type">
+        <button type="button" data-mode="country" aria-pressed="true">Countries</button>
+        <button type="button" data-mode="state" aria-pressed="false">States of a country</button>
+        <button type="button" data-mode="municipality" aria-pressed="false">Municipalities of a country</button>
+      </div>
+    </fieldset>
+    <label id="compareCountryWrap" hidden><span>Country</span><select id="compareCountry"><option value="">Select a country</option></select></label>
+    <label class="year-group compare-year"><span>Year <output id="compareYearLabel">2022</output></span><input id="compareYear" type="range" min="2000" max="2022" value="2022"><span class="range"><span>2000</span><span>2022</span></span></label>
+  </div>
+  <div id="compareSlots" class="compare-slots"></div>
+  <datalist id="compareList"></datalist>
+  <p id="compareStatus" class="compare-status" role="status"></p>
+  <div id="compareCards" class="compare-cards"></div>
+  <div id="compareResults" class="compare-results"></div>
+</section>
 <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
   <div class="about-content">
     <header>
       <div class="about-logos">
         <img class="lapig-logo" src="lapig-logo.webp" width="132" height="58" alt="LAPIG">
         <img class="ufg-logo" src="ufg-logo.webp" width="113" height="58" alt="Universidade Federal de Goiás (UFG)">
+        <span class="logo-break" aria-hidden="true"></span>
+        <img class="partner-logo" src="wri-logo.webp" width="135" height="46" alt="World Resources Institute (WRI)">
+        <img class="partner-logo" src="opengeohub-logo.webp" width="190" height="46" alt="OpenGeoHub">
       </div>
       <h2 id="aboutTitle">Global Livestock Methane Atlas</h2>
       <p class="about-status">Preview version</p>
@@ -112,6 +137,11 @@
       <p>The table shows the potential to reduce livestock methane emissions in 2030, as estimated by the IIASA–GAINS model under the maximum technically feasible reduction scenario (MTFR). The baseline is <strong>Current Legislation Emissions (CLE)</strong>. It projects 2030 emissions with the methane controls required by legislation as of December 2024. Avoided methane is the difference between the CLE and MTFR projections for 2030. Costs are expressed in 2024 US dollars.</p>
       <p>The annual cost map uses the published national estimate where available. For other countries, the modelled regional cost and methane avoided are allocated using each country’s share of the block’s available 2022 emissions. The cost per tonne remains the GAINS national or regional rate. The annual pixel estimate allocates the country or block’s 2030 net cost in proportion to each source cell’s share of available 2022 emissions. The same allocation estimates methane avoided. GAINS publishes one estimate for sheep and goats. We add the species’ 2022 emissions, apply the joint estimate once, and show each species’ share of the allocated cost. A country must have 2022 emissions data for both species to contribute to a joint regional allocation. The web grid samples source cells, each typically 1 km². This spatial allocation does not model local feasibility. For measures that include manure, the enteric emissions grid is used as a proxy for the spatial distribution of the combined costs. Some measures cover both enteric and manure methane. The emissions map shows the Atlas estimates for 2022.</p>
       <p class="about-source"><strong>Data source</strong><br><a href="https://doi.org/10.5281/zenodo.21372813" target="_blank" rel="noopener noreferrer">Höglund-Isaksson et al. (2026) · IIASA–GAINS methane emissions, mitigation potential and costs · v4.1c (Zenodo)</a> · CC BY-NC-SA</p>
+    </section>
+    <section id="compareMethod" hidden>
+      <h3>How to read the comparisons</h3>
+      <p>Compare two to four countries, or two to four states or municipalities of the same country. Pick the year with the slider. Emissions are the Atlas estimates of enteric methane, in Gg CH₄ per year. Animals are the estimated headcounts. Emissions per animal divide the two, using only the categories that have both values. Emission density divides by the approximate area of the simplified boundary. In a pair, the last column gives the first area divided by the second.</p>
+      <p>Country totals use Natural Earth boundaries. States and municipalities use geoBoundaries, so their sums can differ slightly from the national total.</p>
     </section>
     <form method="dialog">
       <button type="submit" autofocus>Explore the dashboard</button>

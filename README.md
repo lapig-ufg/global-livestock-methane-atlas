@@ -8,6 +8,7 @@ Static version of the **Global Livestock Methane Atlas**, developed at [LAPIG](h
 
 - `index.html`, `style.css`, `app.js` — map interface, country and subnational selection, charts and pixel inspection.
 - `mitigation.js`, `mitigation-data.json` — methane mitigation dashboard based on the IIASA–GAINS MTFR 2030 estimates.
+- `compare.js` — side-by-side comparison of countries, or of states and municipalities within a country.
 - `atlas.json` — country boundaries, atlas metadata, annual summaries and the index of the raster pack.
 - `maps/` — annual overview rasters (2000–2022).
 - `samples/` — sampled values used by the pixel inspector.
