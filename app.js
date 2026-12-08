@@ -819,12 +819,18 @@ async function init() {
 }
 
 const aboutDialog = $("aboutDialog");
-$("about").addEventListener("click",()=>aboutDialog.showModal());
+function openAbout() {
+  aboutDialog.showModal();
+  aboutDialog.focus();
+  aboutDialog.scrollTop = 0;
+  requestAnimationFrame(()=>{aboutDialog.scrollTop = 0;});
+}
+$("about").addEventListener("click",openAbout);
 if (mitigation) {
   $("aboutTitle").textContent="Methane mitigation";
   $("emissionsMethod").hidden=true;
   $("mitigationMethod").hidden=false;
 }
-aboutDialog.showModal();
+openAbout();
 
 init();

@@ -27,11 +27,11 @@
 <meta name="twitter:title" content="Global Livestock Methane Atlas">
 <meta name="twitter:description" content="Interactive atlas of enteric methane emissions and mitigation potential from livestock worldwide, developed at LAPIG/UFG.">
 <meta name="twitter:image" content="https://lapig-ufg.github.io/global-livestock-methane-atlas/social-card.png">
-<link rel="stylesheet" href="style.css?v=global-admin-v12">
+<link rel="stylesheet" href="style.css?v=global-admin-v13">
 <script defer src="static-data.js"></script>
 <script defer src="mitigation.js?v=global9"></script>
 <script defer src="compare.js?v=compare1"></script>
-<script defer src="app.js?v=global-admin-v12"></script>
+<script defer src="app.js?v=global-admin-v13"></script>
 </head>
 <body>
 <header class="masthead">
@@ -112,7 +112,7 @@
   <div id="compareCards" class="compare-cards"></div>
   <div id="compareResults" class="compare-results"></div>
 </section>
-<dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
+<dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle" tabindex="-1">
   <div class="about-content">
     <header>
       <div class="about-logos">
@@ -144,7 +144,7 @@
       <p>Country totals use Natural Earth boundaries. States and municipalities use geoBoundaries, so their sums can differ slightly from the national total.</p>
     </section>
     <form method="dialog">
-      <button type="submit" autofocus>Explore the dashboard</button>
+      <button type="submit">Explore the dashboard</button>
     </form>
   </div>
 </dialog>

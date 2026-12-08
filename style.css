@@ -86,6 +86,7 @@ canvas.dragging{cursor:grabbing}
 .masthead-actions{display:flex;align-items:center;gap:12px}
 .masthead-actions button{color:#f4f9f2;background:#254e43;border:1px solid #41695b;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:650}
 .about-dialog{width:min(615px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:0;border:1px solid #c9d9d1;border-radius:12px;background:#fdfefb;color:var(--ink);box-shadow:0 15px 50px #102e2a66}
+.about-dialog:focus{outline:none}
 .about-dialog::backdrop{background:#102e2a99}
 .about-content{padding:clamp(16px,4vw,27px);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .about-content h2{font-size:clamp(21px,4vw,27px);line-height:1.2}
